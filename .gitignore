@@ -1,0 +1,25 @@
+
+# JetBrains IDE
+.idea/
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Training outputs
+outputs/
+*.pth
+*.pt
+
+# Dataset
+dataset/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
