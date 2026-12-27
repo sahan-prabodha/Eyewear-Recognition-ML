@@ -86,6 +86,12 @@ def predict_image(image_path):
 
 if __name__ == "__main__":
 
-    image_path = input("Enter image path: ").strip().strip('"')
+    while(True):
 
-    predict_image(image_path)
+
+
+        image_path = input("Enter image path: ").strip().strip('"')
+        print("\n\n")
+        if image_path == "q" or image_path == "Q":
+            break
+        predict_image(image_path)
