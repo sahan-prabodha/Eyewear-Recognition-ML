@@ -16,6 +16,9 @@ outputs/
 
 # Dataset
 dataset/
+test_data/processed/
+test_data/test_dataset/
+
 
 # Environment variables
 .env
