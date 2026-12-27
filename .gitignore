@@ -9,11 +9,6 @@
 __pycache__/
 *.py[cod]
 
-# Training outputs
-outputs/
-*.pth
-*.pt
-
 # Dataset
 dataset/
 test_data/processed/
