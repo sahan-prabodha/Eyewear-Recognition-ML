@@ -22,13 +22,25 @@ def get_preprocessing_transform():
     return preprocessing
 
 
+def get_training_transform():
+    # Random changes, used for training only. They imitate head movement,
+    # imperfect cropping and lighting changes.
+    return transforms.Compose([
+        transforms.RandomHorizontalFlip(),
+        transforms.RandomAffine(degrees=8, translate=(0.08, 0.10), scale=(0.85, 1.15)),
+        transforms.RandomPerspective(distortion_scale=0.25, p=0.5),
+        transforms.ColorJitter(brightness=0.25, contrast=0.25),
+        get_preprocessing_transform()
+    ])
+
+
 def get_dataloaders(batch_size=16):
 
     preprocessing = get_preprocessing_transform()
 
     train_dataset = datasets.ImageFolder(
         DATASET_PATH / "train",
-        transform=preprocessing
+        transform=get_training_transform()
     )
 
     valid_dataset = datasets.ImageFolder(
